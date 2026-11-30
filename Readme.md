@@ -183,7 +183,7 @@ Before running the application, ensure you have installed:
 2. Create the required MySQL database (matching `spring.datasource.url` in `application.properties`).
 3. Set the required environment variables in your IDE Run Configuration (`Run → Edit Configurations... → Environment variables`) or terminal:
    - `DB_USERNAME` and `DB_PASSWORD` for MySQL access.
-   - `ADMIN_PASSWORD` and `USER_PASSWORD` for initial test account passwords (injected via `@Value` and BCrypt-encoded on startup).
+   - `AdminPassword` and `UserPassword` for initial test account passwords (injected via `@Value` and BCrypt-encoded on startup).
 4. Build the project using Maven (`./mvnw clean install`) and allow Spring Boot to initialize/update the database tables.
 5. Run the Spring Boot application on local port `8080`.
 6. Open `http://localhost:8080/login` in your browser and log in with either the `ADMIN` account (redirects to `/admin`) or `USER` account (redirects to `/user`) using the passwords set in your environment variables.
