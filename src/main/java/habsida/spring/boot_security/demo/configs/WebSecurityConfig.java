@@ -21,15 +21,17 @@ public class WebSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        // 1. Most specific rules first: Restrict /admin and all subpaths to ADMIN
+                        //1. Login page without authentication
+                        .requestMatchers("/login").permitAll()
+                        // 2. Most specific rules first: Restrict /admin and all subpaths to ADMIN
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-                        // 2. Allow both USER and ADMIN to access /user and its subpaths
+                        // 3. Allow both USER and ADMIN to access /user and its subpaths
                         .requestMatchers("/user", "/user/**").hasAnyRole("USER", "ADMIN")
-                        // 3. All other endpoints require authentication
+                        // 4. All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                    .successHandler(successUserHandler)
+                        .loginPage("/login").loginProcessingUrl("/login").successHandler(successUserHandler)
                     .permitAll()
                 )
                 .logout(logout -> logout.permitAll());

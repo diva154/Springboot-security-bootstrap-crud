@@ -1,19 +1,19 @@
 package habsida.spring.boot_security.demo.controller;
 
-import habsida.spring.boot_security.demo.model.Role;
+
 import habsida.spring.boot_security.demo.model.User;
-import habsida.spring.boot_security.demo.repository.RoleRepository;
-import habsida.spring.boot_security.demo.repository.UserRepository;
 import habsida.spring.boot_security.demo.service.UserService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashSet;
+import java.security.Principal;
 import java.util.List;
-import java.util.Set;
+import java.util.Optional;
+
 
 @Controller
 @RequestMapping("/admin")
@@ -26,8 +26,11 @@ public class AdminController {
     }
 
     @GetMapping
-    public String listUsers(Model model) {
+    public String adminPage(Model model, @AuthenticationPrincipal User currentUser) {
+        model.addAttribute("currentUser", currentUser);
         model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("newUser", new User());
+        model.addAttribute("allRoles", userService.getAllRoles());
         return "admin";
     }
 
@@ -43,7 +46,8 @@ public class AdminController {
             @Valid @ModelAttribute("user") User user,
             BindingResult bindingResult,
         @RequestParam(value = "roleIds", required = false) List<Long> roleIds,
-        Model model) {
+        @AuthenticationPrincipal User currentUser,
+            Model model) {
 
         // 1.Require password only when creating a new user
         if (user.getId() == null && (user.getPassword() == null || user.getPassword().isBlank())) {
@@ -64,7 +68,17 @@ public class AdminController {
         if (bindingResult.hasErrors()) {
             // Restore selected roles on the model attribute so checkboxes stay checked
             user.setRoles(userService.getRolesByIds(roleIds));
-            model.addAttribute("allRoles",userService.getAllRoles());
+            model.addAttribute("allRoles", userService.getAllRoles());
+
+            if (user.getId() == null) {
+                // Re-render admin.html with the "New User" tab open and user inputs preserved
+                model.addAttribute("currentUser", currentUser);
+                model.addAttribute("users", userService.getAllUsers());
+                model.addAttribute("newUser", user);
+                model.addAttribute("activeTab", "new");
+                return "admin";
+            }
+            // Re-render existing user-form.html when editing an existing user
             return "user-form";
         }
         if (user.getId() == null) {
@@ -77,16 +91,14 @@ public class AdminController {
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable("id") Long id, Model model) {
-        User user = userService.getUserById(id);
-        model.addAttribute("user", user);
-        model.addAttribute("allRoles",userService.getAllRoles());
-        return "user-form";
+        return "redirect:/admin";
     }
 
     @PostMapping("/delete/{id}")
     public String deleteUser(@PathVariable("id") Long id) {
         userService.deleteUser(id);
         return "redirect:/admin";
+
     }
 }
 

@@ -4,48 +4,79 @@
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 <head>
     <meta charset="UTF-8">
-    <title>User Home Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Information Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
+<!--/*@thymesVar id="currentUser" type="habsida.spring.boot_security.demo.model.User"*/-->
 
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>Welcome, <span th:text="${user.firstName}">User</span>!</h1>
-    <div>
-        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" style="margin-right: 15px;">
-            Admin Panel
-        </a>
-        <form th:action="@{/logout}" method="post" style="display: inline;">
-            <button type="submit">Logout</button>
-        </form>
+<!-- 1. Top Dark Navbar -->
+<nav class="navbar navbar-dark bg-dark px-3">
+    <span class="navbar-text text-white">
+        <strong th:text="${currentUser?.email}">admin@admin</strong>
+        <span> with roles: </span>
+        <span th:text="${currentUser?.roles}">[ADMIN]</span>
+    </span>
+    <form th:action="@{/logout}" method="post" class="m-0">
+        <button type="submit" class="btn btn-link text-secondary text-decoration-none p-0">Logout</button>
+    </form>
+</nav>
+
+<!-- 2. Main Full-Width Grid -->
+<div class="container-fluid">
+    <div class="row min-vh-100">
+
+        <!-- Left Sidebar -->
+        <aside class="col-md-2 bg-white px-0 pt-3">
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link rounded-0" th:href="@{/admin}">Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active rounded-0" th:href="@{/user}">User</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Right Content Area -->
+        <main class="col-md-10 px-4 pt-3">
+            <h1 class="h2 mb-3">User Information Page</h1>
+
+            <!--3. About User Card -->
+            <div class="card">
+                <div class="card-header fw-bold">
+                    About User
+            </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Roles</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td th:text="${currentUser?.id}">1</td>
+                                <td th:text="${currentUser?.firstName}">Admin</td>
+                                <td th:text="${currentUser?.lastName}">Admin</td>
+                                <td th:text="${currentUser?.email}">admin@admin</td>
+                                <td th:text="${currentUser?.roles}">[ADMIN]</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                </div>
+                </div>
+            </div>
+        </main>
     </div>
 </div>
 
-<h3>Your Profile Information</h3>
-<table border="1" cellpadding="8" cellspacing="0">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>First Name</th>
-        <th>Last Name</th>
-        <th>Email</th>
-        <th>Roles</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td th:text="${user.id}">1</td>
-        <td th:text="${user.firstName}">First</td>
-        <td th:text="${user.lastName}">Last</td>
-        <td th:text="${user.email}">user@mail.com</td>
-        <td>
-            <span th:each="role, iterStat : ${user.roles}"
-                  th:text="${role.name} + (!${iterStat.last} ? ', ' : '')">
-                ROLE_USER
-            </span>
-        </td>
-    </tr>
-    </tbody>
-</table>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -2,7 +2,6 @@ package habsida.spring.boot_security.demo.controller;
 
 
 import habsida.spring.boot_security.demo.model.User;
-import habsida.spring.boot_security.demo.repository.UserRepository;
 import habsida.spring.boot_security.demo.service.UserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -23,10 +22,8 @@ public class UserController {
     }
 
     @GetMapping
-    public String showUserProfile(Principal principal, Model model) {
-        User user = userService.findByEmail(principal.getName())
-                .orElseThrow(() -> new IllegalArgumentException("User not found:" + principal.getName()));
-        model.addAttribute("user", user);
+    public String showUserProfile(Model model, @AuthenticationPrincipal User currentUser) {
+        model.addAttribute("currentUser", currentUser);
         return "user";
     }
 }
