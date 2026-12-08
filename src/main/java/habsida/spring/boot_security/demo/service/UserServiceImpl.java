@@ -58,6 +58,7 @@ public class UserServiceImpl implements UserService {
         User existingUser = getUserById(updatedUser.getId());
         existingUser.setFirstName(updatedUser.getFirstName());
         existingUser.setLastName(updatedUser.getLastName());
+        existingUser.setAge(updatedUser.getAge());
         existingUser.setEmail(updatedUser.getEmail());
 
         // Keep existing password if left blank; otherwise encode the new one

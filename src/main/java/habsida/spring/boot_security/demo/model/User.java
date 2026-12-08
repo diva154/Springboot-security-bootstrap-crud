@@ -1,14 +1,12 @@
 package habsida.spring.boot_security.demo.model;
 
+import jakarta.validation.constraints.*;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import org.springframework.security.core.GrantedAuthority;
 
 
@@ -36,6 +34,12 @@ import org.springframework.security.core.GrantedAuthority;
         @NotBlank(message = "Last name is required")
         private String lastName;
 
+        @Column(name = "age")
+        @NotNull(message = "Age is required")
+        @Min(value = 21, message = "Age must be at least 21")
+        @Max(value = 60, message = "Age must be less than or equal to 60")
+        private Integer age;
+
         @Column(name = "email", nullable = false, unique = true)
         @NotBlank(message = "Email is required")
         @Email(message = "Please enter a valid email address")
@@ -57,10 +61,11 @@ import org.springframework.security.core.GrantedAuthority;
         public User() {
         }
 
-        public User(String firstName, String lastName, String email,String password,Set<Role> roles) {
+        public User(String firstName, String lastName, Integer age, String email,String password,Set<Role> roles) {
             this.firstName = firstName;
             this.lastName = lastName;
             this.email = email;
+            this.age = age;
             this.password = password;
             if (roles != null){
                 this.roles = roles;
@@ -92,6 +97,10 @@ import org.springframework.security.core.GrantedAuthority;
         public void setLastName(String lastName) {
             this.lastName = lastName;
         }
+
+        public Integer getAge() {return age;}
+
+        public void setAge(Integer age) {this.age = age;}
         public String getEmail() {
             return email;
         }

@@ -9,10 +9,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
-import java.security.Principal;
 import java.util.List;
-import java.util.Optional;
+
 
 
 @Controller
@@ -32,13 +30,6 @@ public class AdminController {
         model.addAttribute("newUser", new User());
         model.addAttribute("allRoles", userService.getAllRoles());
         return "admin";
-    }
-
-    @GetMapping("/new")
-    public String showCreateform(Model model) {
-        model.addAttribute("user", new User());
-        model.addAttribute("allRoles",userService.getAllRoles());
-        return "user-form";
     }
 
     @PostMapping("/save")
@@ -69,28 +60,27 @@ public class AdminController {
             // Restore selected roles on the model attribute so checkboxes stay checked
             user.setRoles(userService.getRolesByIds(roleIds));
             model.addAttribute("allRoles", userService.getAllRoles());
+            model.addAttribute("currentUser", currentUser); // MOVED HERE (shared by both branches)
+            model.addAttribute("users", userService.getAllUsers());
 
             if (user.getId() == null) {
                 // Re-render admin.html with the "New User" tab open and user inputs preserved
-                model.addAttribute("currentUser", currentUser);
-                model.addAttribute("users", userService.getAllUsers());
                 model.addAttribute("newUser", user);
-                model.addAttribute("activeTab", "new");
+                model.addAttribute(BindingResult.MODEL_KEY_PREFIX + "newUser", bindingResult);
+                model.addAttribute("activeTab", "new");}
+                else {
+                    model.addAttribute("newUser", new User());
+                    model.addAttribute("editUser", user);
+                    model.addAttribute(BindingResult.MODEL_KEY_PREFIX + "editUser", bindingResult);
+                    model.addAttribute("editUserId", user.getId());
+                }
                 return "admin";
-            }
-            // Re-render existing user-form.html when editing an existing user
-            return "user-form";
         }
         if (user.getId() == null) {
             userService.saveUser(user, roleIds);
         } else {
             userService.updateUser(user, roleIds);
         }
-        return "redirect:/admin";
-    }
-
-    @GetMapping("/edit/{id}")
-    public String showEditForm(@PathVariable("id") Long id, Model model) {
         return "redirect:/admin";
     }
 
