@@ -2,12 +2,12 @@ package habsida.spring.boot_security.demo.model;
 
 import jakarta.validation.constraints.*;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
+import org.hibernate.annotations.ColumnDefault;
 
 
     @Entity
@@ -34,7 +34,8 @@ import org.springframework.security.core.GrantedAuthority;
         @NotBlank(message = "Last name is required")
         private String lastName;
 
-        @Column(name = "age")
+        @Column(name = "age", nullable = false)
+        @ColumnDefault("18")
         @NotNull(message = "Age is required")
         @Min(value = 21, message = "Age must be at least 21")
         @Max(value = 60, message = "Age must be less than or equal to 60")
