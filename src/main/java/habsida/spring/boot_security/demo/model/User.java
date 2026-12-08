@@ -35,7 +35,7 @@ import org.hibernate.annotations.ColumnDefault;
         private String lastName;
 
         @Column(name = "age", nullable = false)
-        @ColumnDefault("18")
+        @ColumnDefault("21")
         @NotNull(message = "Age is required")
         @Min(value = 21, message = "Age must be at least 21")
         @Max(value = 60, message = "Age must be less than or equal to 60")
