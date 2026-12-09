@@ -67,8 +67,8 @@ public class AdminController {
                 // Re-render admin.html with the "New User" tab open and user inputs preserved
                 model.addAttribute("newUser", user);
                 model.addAttribute(BindingResult.MODEL_KEY_PREFIX + "newUser", bindingResult);
-                model.addAttribute("activeTab", "new");}
-                else {
+                model.addAttribute("activeTab", "new");
+            } else {
                     model.addAttribute("newUser", new User());
                     model.addAttribute("editUser", user);
                     model.addAttribute(BindingResult.MODEL_KEY_PREFIX + "editUser", bindingResult);
