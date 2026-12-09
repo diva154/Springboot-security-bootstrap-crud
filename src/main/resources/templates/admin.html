@@ -136,45 +136,67 @@
                                                             <div class="modal-body">
                                                                 <div class="col-md-6 mx-auto text-center fw-bold">
                                                                     <input type="hidden" name="id" th:value="${user.id}"/>
-
+                                                                    <!-- id(read only) -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">ID</label>
-                                                                        <input type="text" class="form-control" th:value="${user.id}" disabled>
+                                                                        <input type="text" class="form-control" th:value="${user.id}" readonly>
                                                                     </div>
-
+                                                                    <!-- First Name -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">First Name</label>
-                                                                        <input type="text" name="firstName" class="form-control" th:value="${user.firstName}" required>
+                                                                        <input type="text" name="firstName" class="form-control" th:value="${editUserId != null and editUserId == user.id} ? ${editUser.firstName} : ${user.firstName}">
+                                                                        <div class="text-danger small"
+                                                                             th:if="${editUserId != null and editUserId == user.id and #fields.hasErrors('editUser.firstName')}"
+                                                                             th:errors="${editUser.firstName}"></div>
                                                                     </div>
-
+                                                                        <!-- Last Name -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">Last Name</label>
-                                                                        <input type="text" name="lastName" class="form-control" th:value="${user.lastName}" required>
+                                                                        <input type="text" name="lastName" class="form-control" th:value="${editUserId != null and editUserId == user.id} ? ${editUser.lastName} : ${user.lastName}">
+                                                                        <div class="text-danger small"
+                                                                             th:if="${editUserId != null and editUserId == user.id and #fields.hasErrors('editUser.lastName')}"
+                                                                             th:errors="${editUser.lastName}"></div>
                                                                     </div>
-
+                                                                        <!--age -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">Age</label>
-                                                                        <input type="number" name="Age" class="form-control" th:value="${user.age}" required>
+                                                                        <input type="name" name="age" class="form-control" th:value="${editUserId != null and editUserId == user.id} ? ${editUser.age} : ${user.age}">
+                                                                        <div class="text-danger small"
+                                                                             th:if="${editUserId != null and editUserId == user.id and #fields.hasErrors('editUser.age')}"
+                                                                             th:errors="${editUser.age}"></div>
                                                                     </div>
-
+                                                                        <!-- email -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">Email</label>
-                                                                        <input type="email" name="email" class="form-control" th:value="${user.email}" required>
+                                                                        <input type="email" name="email" class="form-control" th:value="${editUserId != null and editUserId == user.id} ? ${editUser.email} : ${user.email}">
+                                                                        <div class="text-danger small"
+                                                                             th:if="${editUserId != null and editUserId == user.id and #fields.hasErrors('editUser.email')}"
+                                                                             th:errors="${editUser.email}"></div>
                                                                     </div>
-
+                                                                        <!-- password -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">Password</label>
-                                                                        <input type="password" name="password" class="form-control" placeholder="Leave blank to keep current">
+                                                                        <input type="password" name="password" class="form-control"
+                                                                               placeholder="Leave blank to keep current"
+                                                                               th:value="${editUserId != null and editUserId == user.id} ? ${editUser.password} : ''">
+                                                                        <div class="text-danger small mt-1"
+                                                                             th:if="${editUserId != null and editUserId == user.id and #fields.hasErrors('editUser.password')}"
+                                                                             th:error="${editUser.password}"></div>
                                                                     </div>
-
+                                                                        <!-- role -->
                                                                     <div class="mb-3">
                                                                         <label class="form-label mb-1">Role</label>
                                                                         <select multiple size="2" name="roleIds" class="form-select" required>
                                                                             <option th:each="role : ${allRoles}"
                                                                                     th:value="${role.id}"
                                                                                     th:text="${#strings.replace(role.name, 'ROLE_', '')}"
-                                                                                    th:selected="${user.roles != null and user.roles.contains(role)}"></option>
+                                                                                    th:selected="${editUserId != null and editUserId == user.id and editUser != null and editUser.roles != null}
+                                                                                      ? ${editUser.roles.contains(role)}
+                                                                                      : ${user.roles != null and user.roles.contains(role)}"></option>
                                                                         </select>
+                                                                        <div class="text-danger small mt-1"
+                                                                             th:if="${editUserId != null and editUserId == user.id and #fields.hasErrors('editUser.roles')}"
+                                                                             th:errors="${editUser.roles}"></div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -293,6 +315,11 @@
                                     <label for="lastName" class="form-label mb-1">Last name</label>
                                     <input type="text" th:field="*{lastName}" class="form-control" id="lastName" required>
                                     <div class="text-danger small fw-normal mt-1" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="age" class="form-label mb-1">Age</label>
+                                    <input type="text" th:field="*{age}" class="form-control" id="age" required>
+                                    <div class="text-danger small fw-normal mt-1" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="email" class="form-label mb-1">Email</label>

@@ -3,12 +3,10 @@ package habsida.spring.boot_security.demo.controller;
 
 import habsida.spring.boot_security.demo.model.User;
 import habsida.spring.boot_security.demo.service.UserService;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import java.security.Principal;
 
 @Controller
 @RequestMapping("/user")
@@ -22,10 +20,15 @@ public class UserController {
     }
 
     @GetMapping
-    public String showUserProfile(Model model, @AuthenticationPrincipal User currentUser) {
-        model.addAttribute("currentUser", currentUser);
+    public String showUserProfile(Authentication authentication, Model model) {
+        if (authentication != null && authentication.isAuthenticated()) {
+            User freshUser = userService.findByEmail(authentication.getName())
+                    .orElse(null);
+            model.addAttribute("currentUser", freshUser);
+        }
         return "user";
     }
 }
+
 
 
